@@ -664,9 +664,13 @@ function setNow() {
   // Restaurar sesión de admin si el token aún es válido (no obliga a re-loguear).
   Auth.restore();
   const dot = document.getElementById("spDot");
-  const loadedOk = await loadOptions();
+  // Mostrar de inmediato los valores por defecto para que los desplegables
+  // nunca queden vacíos mientras se espera la lista real.
+  OPTIONS = JSON.parse(JSON.stringify(DEFAULTS));
   populateSelects();
   setNow();
+  const loadedOk = await loadOptions();
+  populateSelects();
   // El indicador refleja el estado REAL de la conexión con GitHub (config).
   if (loadedOk) {
     dot.className = "sp-dot ok";
